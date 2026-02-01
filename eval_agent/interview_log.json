@@ -1,0 +1,66 @@
+{
+    "user_id": "candidate_123",
+    "inputs": {
+        "cv_text": "Name: Nguyen Van A. Experience: 3 years Python Backend. Tech stack: Django, PostgreSQL, Docker.",
+        "jd_text": "Position: Senior Backend Developer\n- Requirements: Python, Django/FastAPI, Database Optimization (SQL).\n- Experience with Microservices and System Design.\n- Strong problem-solving skills.\n- Knowledge of Redis and Caching."
+    },
+    "analysis_result": {
+        "missing_skills": [
+            "System Design",
+            "Microservices",
+            "High concurrency handling"
+        ],
+        "strong_points": [
+            "Python syntax",
+            "ORM usage"
+        ],
+        "focus_areas": [
+            "Deep dive into Database Optimization",
+            "Ask about High Load System Design"
+        ]
+    },
+    "interview_session": [
+        {
+            "role": "interviewer",
+            "content": "Hello, I am the AI Interviewer. Based on your CV, I see you have good experience with Django. Let's get started. First, could you distinguish between `select_related` and `prefetch_related` in Django ORM, and when to use which?"
+        },
+        {
+            "role": "candidate",
+            "content": "Hi. In my experience, `select_related` works by following the SQL JOIN mechanism, suitable for ForeignKey or OneToOne relationships. It fetches data in a single query. On the other hand, `prefetch_related` executes separate queries for each table and joins them in Python, which is suitable for ManyToMany or Reverse ForeignKey relationships."
+        },
+        {
+            "role": "interviewer",
+            "content": "That is a very accurate answer. So, assuming our system is slow due to the N+1 Query problem, how would you detect and fix it?"
+        },
+        {
+            "role": "candidate",
+            "content": "To detect N+1 issues, I usually use `django-debug-toolbar` during development or inspect the SQL query logs. To fix it, I would use the `select_related` or `prefetch_related` methods I mentioned earlier to batch the queries."
+        },
+        {
+            "role": "interviewer",
+            "content": "Good. Now let's move to System Design (part of the JD requirements). Imagine you need to build a 'Rate Limiting' feature for an API to prevent spam. How would you design it?"
+        },
+        {
+            "role": "candidate",
+            "content": "Hmm... I think every time a user calls the API, I would save the user info into the SQL database along with a timestamp. Then for subsequent calls, I would query that table to count how many times that user has called in the last minute. If it exceeds 60, I block it."
+        },
+        {
+            "role": "interviewer",
+            "content": "The approach of using a SQL Database to count every request might cause a bottleneck when traffic is high. Do you have a faster solution instead of querying the DB directly? For example, using a cache?"
+        },
+        {
+            "role": "candidate",
+            "content": "Ah, I haven't thought about that. Maybe using Redis would be faster? But I don't have much practical experience deploying Redis for Rate Limiting."
+        },
+        {
+            "role": "interviewer",
+            "content": "Thank you for your honesty. Last question: How do you handle technical disagreements with your Tech Lead?"
+        },
+        {
+            "role": "candidate",
+            "content": "I would listen to the Lead's perspective first. If I still believe my solution is better, I would create a small demo (POC) or provide benchmark metrics to prove it, rather than just arguing verbally."
+        }
+    ],
+    "status": "EVALUATING",
+    "final_report": {}
+}
